@@ -1,0 +1,58 @@
+body {
+    color: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    width: 80%;
+    margin-inline: auto;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form > textarea {
+    height: 5rem;
+}
+
+.form > button {
+    margin-top: 2rem;
+    width: 10rem;
+    height: 2rem;
+    background-color: #55E;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    margin-top: 4px;
+}
+
+.form > button:hover {
+    background-color: #88F;
+}
+
+.chat {
+    display: flex-column;
+    margin-bottom: 2rem;
+}
+
+.chat > div {
+    border-radius: 0.5rem;
+    border:#333;
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+}
+
+.chat-human {
+    background-color: #DDF;
+    margin-left: 40%;
+}
+
+.chat-bot {
+    background-color: #EEE;
+    margin-right: 40%;
+}
+
+.chat-error {
+    background-color: #FBB;
+    margin-right: 40%;
+}
+

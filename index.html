@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>A REST API for a RAG system</title>
+</head>
+
+<body>
+    <div class="content">
+        <div id="chatDiv" class="chat">
+
+        </div>
+        <form onsubmit="onSubmit(event)">
+            <div class="form">
+                <textarea id="prompt"></textarea>
+                <button type="submit">Ask</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        async function onSubmit(e) {
+            e.preventDefault();
+            const promptElement = document.querySelector("#prompt");
+            const prompt = promptElement.value || "";
+            console.log(prompt);
+            const chatDiv = document.querySelector("#chatDiv");
+            const newChat = document.createElement("div");
+            newChat.classList.add(["chat-human"]);
+            newChat.innerText = prompt;
+            chatDiv.appendChild(newChat);
+            const url = "http://127.0.0.1:5000";
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({prompt: prompt})
+                });
+                if (response.status != 200) {
+                    throw new Error(`Error ${response.statusText} (${response.status})`);
+                } else {
+                    const json = await response.json();
+                    const newChatBot = document.createElement("div");
+                    newChatBot.classList.add(["chat-bot"]);
+                    newChatBot.innerText = json.ans;
+                    chatDiv.appendChild(newChatBot);
+                }
+            } catch (error) {
+                console.log(error.message);
+                const newErrorChat = document.createElement("div");
+                newErrorChat.classList.add(["chat-error"]);
+                newErrorChat.innerText = error.message
+                chatDiv.appendChild(newErrorChat);
+            }
+
+        }
+    </script>
+</body>
+
+</html>
